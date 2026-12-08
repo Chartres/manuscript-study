@@ -22,6 +22,10 @@ python3 -I tests/e2e_check.py    # browser check of a built study
 ```
 CI (`.github/workflows/ci.yml`) runs the first three on push and PR.
 
+## Personas
+`docs/PERSONAS.md` holds the persona journeys and what tests each. A feature is buildable only when
+it names the persona journey it serves and the step it improves.
+
 ## Run / verify a change in the real app
 Build the example (above) and open the built study page; play a piece and check that the cursor
 follows the music, the doubt marks show, and click-to-seek works.
