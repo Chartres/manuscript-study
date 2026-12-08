@@ -17,7 +17,7 @@ record, so this file makes no claim about demand.
 |---|---|---|
 | Origen, the *Hexapla* ([link](https://en.wikipedia.org/wiki/Hexapla)) | before 240 | Six synchronised columns of the same text, with the obelus and the asterisk marking where versions differ. The study page sets each bar of the manuscript over the same bar of the transcription, and marks the uncertain ones. |
 | Erasmus, *Novum Instrumentum omne* ([link](https://en.wikipedia.org/wiki/Novum_Instrumentum_omne)) | 1516 | *Ad fontes*: the Greek in the left column, his Latin in the right, so a reader can check the reading against the source. The original scan is on the page with every reading, and its PDF is one link away. |
-| Béla Bartók, folk-song transcriptions ([link](https://en.wikipedia.org/wiki/B%C3%A9la_Bart%C3%B3k)) | 1906 on | The README and the probe name his practice of writing a doubtful reading inline, with the alternative, as the model for the doubt notes. |
+| Béla Bartók, folk-song transcriptions ([link](https://en.wikipedia.org/wiki/B%C3%A9la_Bart%C3%B3k)) | 1906 on | The README and the probe name his practice of writing a doubtful reading inline, with the alternative, as the model for the doubt notes. His collections also record, for each tune, who sang it, where and when; Proposal 3 gives a family's manuscript the same line. |
 | Music Encoding Initiative, `<unclear>` with `@cert` ([link](https://music-encoding.org/guidelines/v5/elements/unclear.html)) | current guidelines | The scholarly format for "cannot be transcribed with certainty". Each guess is logged as `% ? pN sM bK: what and why` and becomes a marked bar with its note. |
 | The critical apparatus ([link](https://en.wikipedia.org/wiki/Critical_apparatus)) | | Editions record each variant reading and its witness under the text. Proposal 1 keeps the history of each doubt the same way. |
 
@@ -43,6 +43,7 @@ record, so this file makes no claim about demand.
 | Send a photo | manuscript-study.dravec.org: send photos of a manuscript, the first ten studies made free (fa91a49, 20 Nov 2026) | | requests from outside the family | live (probe), pending review |
 | A doubt keeps its history | See proposal 1 | the critical apparatus | none | proposed |
 | Relatives settle the doubts | See proposal 2 | Origen, Erasmus | doubts settled per study | proposed |
+| Where it came from | See proposal 3 | Bartók's collecting records | none | proposed |
 
 ### Proposal 1: A doubt keeps its history
 
@@ -74,6 +75,33 @@ Cloudflare Access. The generic template has only a feedback link.
 - **Recommendation:** C. A relative who heard the music played is the best witness to a
   doubtful bar, and C gets their answer without a server or an account.
 
+### Proposal 3: Where it came from
+
+The request page tells the renyi story in full (who wrote the notebook, for whom, roughly when),
+by Pavol's choice of 20 Nov. The study page itself opens on the music; a relative who gets only
+the study link does not learn whose hand it is.
+
+- **Option A:** leave it on the request page. Cost: none.
+- **Option B:** one line at the head of each study, from `study.json`: who wrote it, roughly
+  when, who kept it, and the date of the reading ("Dr. Zoltán Rényi, notebook, probably 1950s ·
+  kept by the family · read 19–20 Nov 2026"). Each field is optional, and a family's line shows
+  only what they gave in the request. Cost: a few fields in `study.json` and a line in
+  `site/study.html`.
+- **Option C:** B, plus the family's own paragraph under it, as on the request page. Cost: B and
+  a text field.
+- **Recommendation:** B. It names the person behind the handwriting on the page the family
+  shares; C is the request page's job, and a family that wants its story told can still say so.
+
+Considered and dropped, one line each:
+
+- A relative's own recording beside the sampled piano: a second ask of the same relative,
+  while the first (P3's review) is still unproven.
+- Solesmes' *Paléographie musicale* (1889), facsimile beside the restored chant, as a new move:
+  the side-by-side page already does this; it would be a source, not a move.
+- MEI export for archivists (P6): useful, but a format, and P6 has no journey yet.
+- A printed booklet for the occasion: a new artifact with print costs, before any outside
+  family has asked.
+
 ## Visual signature
 
 The study page and the request page draw on a music exercise book: cream paper, a faint blue
@@ -83,10 +111,14 @@ not been reviewed against `taste.md` with Pavol.
 
 ## Founder lens
 
-Constitution articles that bind it: II, VI, VIII.
+Constitution articles that bind it: II, III, VI, VIII.
 
 - II: Each study is made once, by the family's own session, and then is static; it asks no
-  upkeep of the person who made it.
+  upkeep of the person who made it. The concierge is the exception: each outside request is
+  read in Pavol's own session (P1, step 3). The README's "first ten studies" caps those hours;
+  what the eleventh request gets is his call.
+- III: Songs passed from one generation to the next are the road that article names; two of
+  the renyi pieces are hymns. A family shares the study by its own link, and no part of it presses anyone.
 - VI: The probe exists to reach people outside the family who hold a manuscript; no result
   is recorded yet. What remains when the user's own AI reads music is the method: the doubts,
   the bar check and the side-by-side page.
@@ -100,4 +132,5 @@ Constitution articles that bind it: II, VI, VIII.
 | 2026-11-19 | the form of the product | Open-source skill and template, $0 infrastructure, no API calls | product record notes |
 | 2026-11-19 | triage gate | Advance, and publish the probe; he sends the posts | product record; `docs/probe.md` |
 | 2026-11-20 | how much of the story behind the example to publish | The full story, on the request page | fa91a49 |
-| open | proposals 1 and 2, and review of the live moves | not yet reviewed | this draft |
+| 2026-12-08 | the drafted file | "founder cases and signatures look ok"; refine through divergence, taste, precedents and the constitution, then merge | Proposals stay proposed; Proposal 3, the dropped list and articles II and III added in that pass |
+| open | proposals 1 to 3, and review of the live moves | not yet reviewed | this draft |
