@@ -8,7 +8,7 @@ the music.
 **Example:** [renyi.dravec.org](https://renyi.dravec.org) — five piano pieces from my grandfather's manuscript
 (Slovak). Open "Porovnať s rukopisom" on any piece.
 
-**Not technical?** Send photos of your manuscript at [manuscript-study.dravec.org](https://manuscript-study.dravec.org): the first ten studies are made for you, free.
+**Not technical?** Send photos of your manuscript at [manuscript-study.dravec.org](https://manuscript-study.dravec.org): studies are made for you free, in order of arrival.
 
 ## Why
 
