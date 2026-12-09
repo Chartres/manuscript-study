@@ -117,8 +117,7 @@ Constitution articles that bind it: II, III, VI, VIII.
   upkeep of the person who made it. The concierge is the exception: each outside request is
   read in Pavol's own session (P1, step 3). The README's "first ten studies" caps those hours;
   what the eleventh request gets is his call.
-- III: Songs passed from one generation to the next are the road that article names; two of
-  the renyi pieces are hymns. A family shares the study by its own link, and no part of it presses anyone.
+- III: Two of the renyi pieces are hymns. A family shares the study by its own link, and no part of it presses anyone.
 - VI: The probe exists to reach people outside the family who hold a manuscript; no result
   is recorded yet. What remains when the user's own AI reads music is the method: the doubts,
   the bar check and the side-by-side page.
