@@ -17,7 +17,7 @@
 - Free for the first ten manuscripts. No account, no subscription.
 
 ## Do it yourself
-- The pipeline is an open-source Claude Code skill (MIT): transcription into ABC notation with doubts logged, abc2midi + fluidsynth for the sound, and a static page built with abcjs. No server and no API key.
+- The pipeline is an open-source Claude Code skill (MIT): transcription into ABC notation with doubts logged, abc2midi + fluidsynth for the sound, and a page built with abcjs. No API key; the page is static files, and the optional review by relatives runs on Cloudflare Pages Functions.
 
 ## Links
 - Send a manuscript: https://manuscript-study.dravec.org/

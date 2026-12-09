@@ -14,7 +14,7 @@ from PIL import Image, ImageOps, ImageDraw
 
 sys.path.insert(0, str(Path(__file__).parent))
 from structure import systems, doubt_bars
-from study import load
+from study import load, provenance
 
 INK = 140  # grey level below which a pixel counts as ink
 
@@ -125,6 +125,7 @@ def main():
         (out_dir / f"{slug}.abc").write_text((root / f"build/{slug}.abc").read_text())
         (out_dir / f"{slug}.json").write_text(json.dumps({"systems": result[slug], "doubts": doubts}, ensure_ascii=False))
     meta = {k_: cfg.get(k_) for k_ in ("title", "subtitle", "composer", "lang", "feedback_url", "footer")}
+    meta["provenance"] = provenance(cfg)
     meta["pieces"] = [{x: p.get(x) for x in ("slug", "title", "meta")} | {"pages": sorted({s["page"] for s in result[p["slug"]]})}
                       for p in cfg["pieces"]]
     (out_dir / "study.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1))

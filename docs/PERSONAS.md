@@ -69,16 +69,16 @@ A cousin or aunt who plays. Gets the link from P1 and is asked "are these notes 
 
 - **Trigger:** a family message with the study link.
 - **Constraint:** on a phone; minutes, not an evening.
-- **Journey (manual — on renyi.dravec.org only):**
+- **Journey (any study on Cloudflare Pages, opened from its review link; `site/review.js`):**
   1. Opens the comparison page, taps a yellow bar.
   2. Reads the doubt note, compares the original bar above.
-  3. Answers ✓ correct, ✗ wrong with the note editor, or ? not sure.
+  3. Answers ✓ correct, ✗ wrong with a note, or ? not sure (renyi also has a note editor).
 - **Done:** every yellow bar has an answer with who gave it, and the transcription is
   rebuilt with the corrections.
 - **Watch for:** this is the probe's riskiest step: nothing in the demand posts shows that
-  families check notes rather than only listen. The tap-to-review sheet lives in the renyi
-  repo; the template here (`site/study.html`) only shows the doubts and a feedback link, so a
-  new family's study cannot do step 3 yet.
+  families check notes rather than only listen. The template's sheet (9 Dec 2026) ports
+  renyi's without the note editor and the owner's sign-off: whoever holds the link counts at
+  once.
 
 ## P4 · Choir or church musician (secondary, not served)
 
@@ -96,8 +96,7 @@ Answers "can anyone read this?" on forums, one image at a time, with no record.
 
 - **Trigger:** a forum question with a photo.
 - **Constraint:** wants the help to count and be credited.
-- **Journey:** would use P3's review sheet with "checked by". Not testable in this repo until
-  the review sheet moves into the template.
+- **Journey:** would use P3's review sheet; each answer carries the name the person gives.
 
 ## P6 · Researcher or archivist (secondary)
 
@@ -117,12 +116,11 @@ Transkribus for text and nothing for music.
 |---------|---------|---------------|
 | P1 keeper of the box | photos → study → share | `concierge/tests/intake.test.mjs`; delivery manual |
 | P2 skill user | install → transcribe → build → play | `tests/structure_test.py` (CI), `tests/e2e_check.py` (by hand) |
-| P3 music-reading relative | tap doubt → ✓ ✗ ? | manual, renyi.dravec.org only |
+| P3 music-reading relative | tap doubt → ✓ ✗ ? | `tests/review.test.mjs` (CI: storage, who may write); the sheet by hand |
 | P4–P6 | secondary | no journey; gaps below |
 
 ## Gaps
 
 - No outside request recorded; P1 is the probe's open question (`docs/probe.md`).
-- The review sheet (P3, P5) is not in the template.
 - `tests/e2e_check.py` writes its shots to `/tmp`, so a study's look is not kept in the repo.
 - Non-piano layouts (P4) and MEI export (P6) are not built.

@@ -28,7 +28,8 @@ record, so this file makes no claim about demand.
 - A bar count that does not match. The build stops when a system's barlines and the
   transcription disagree (`tools/bars.py`), until the reading is fixed or overridden by hand.
 - A server, an API key or an account to make a study. The reading runs in the user's own Claude
-  Code session; the page is static files.
+  Code session; the page is static files. The family review (Proposal 2, chosen 9 Dec 2026) is
+  the one server part, and it is optional.
 - Calling the recording a performance. It is a sampled piano playing the notes, and the README
   says so.
 - Reusing a family's manuscript without asking. Code is MIT; the example manuscript is not.
@@ -42,8 +43,8 @@ record, so this file makes no claim about demand.
 | Your own session, no server | A skill and a template; the reading happens in the user's Claude Code session (README) | | none | approved 2026-11-19 (the form) |
 | Send a photo | manuscript-study.dravec.org: send photos of a manuscript, the first ten studies made free (fa91a49, 20 Nov 2026) | | requests from outside the family | live (probe), pending review |
 | A doubt keeps its history | See proposal 1 | the critical apparatus | none | proposed |
-| Relatives settle the doubts | See proposal 2 | Origen, Erasmus | doubts settled per study | proposed |
-| Where it came from | See proposal 3 | Bartók's collecting records | none | proposed |
+| Relatives settle the doubts | With the study's review link, a tap on a bar opens ✓ / ✗ / ?; answers kept in KV and shown on the bars (Proposal 2, option B; `server/functions`, `site/review.js`) | Origen, Erasmus | doubts settled per study | built 2026-12-09, in the template; no study deployed with it yet |
+| Where it came from | One line at the head of each page from `study.json` (Proposal 3, option B; `tools/study.py` `provenance`) | Bartók's collecting records | none | built 2026-12-09 |
 
 ### Proposal 1: A doubt keeps its history
 
@@ -132,4 +133,6 @@ Constitution articles that bind it: II, III, VI, VIII.
 | 2026-11-19 | triage gate | Advance, and publish the probe; he sends the posts | product record; `docs/probe.md` |
 | 2026-11-20 | how much of the story behind the example to publish | The full story, on the request page | fa91a49 |
 | 2026-12-08 | the drafted file | "founder cases and signatures look ok"; refine through divergence, taste, precedents and the constitution, then merge | Proposals stay proposed; Proposal 3, the dropped list and articles II and III added in that pass |
-| open | proposals 1 to 3, and review of the live moves | not yet reviewed | this draft |
+| 2026-12-09 | Proposal 2 (checkpoint card 14) | B: port the renyi review, with a server | Sign-in is a per-study review link (secret `REVIEW_KEY`), not renyi's Cloudflare Access: Access needs an app and an e-mail list per family on Pavol's Zero Trust team, and a self-hosting family has no team. No note editor and no owner sign-off in the port. |
+| 2026-12-09 | Proposal 3 (checkpoint card 15) | B: one line, who, when, kept by, read on | Fields `hand`, `source`, `date`, `kept_by`, `read_on` |
+| open | Proposal 1, and review of the live moves | not yet reviewed | this draft |

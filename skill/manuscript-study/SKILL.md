@@ -7,7 +7,9 @@ description: Turn a scan of handwritten or old sheet music (piano, two staves) i
 
 Scan in; out comes a folder of static files: `index.html` (pieces, players, downloads),
 `study.html?k=<piece>` (original over transcription, live cursor, doubts), score PDFs, MP3/FLAC.
-You (Claude, in the user's session) do the reading. No API calls, no server, no account.
+You (Claude, in the user's session) do the reading. No API calls and no account to make a study.
+The page is static; only the optional family review (step 6) needs a server: Cloudflare Pages
+Functions and one KV namespace, on the free tier.
 
 The honesty rule: a machine transcription of someone's handwriting is a set of guesses. Every
 guess you are not sure of gets a `% ?` note, and the page shows it. Do not drop notes to make
@@ -29,8 +31,13 @@ Make a directory with the scan (`src/manuscript.pdf`; photos → one PDF with Pi
 ```json
 { "title": "…", "subtitle": "…", "composer": "…", "lang": "en", "scan": "src/manuscript.pdf",
   "dpi": 220, "pieces": [], "feedback_url": "mailto:…", "footer": "Transcribed from the manuscript;
-  the recording is machine-made." }
+  the recording is machine-made.",
+  "hand": "…", "source": "notebook", "date": "probably 1950s", "kept_by": "the family", "read_on": "3 Dec 2026" }
 ```
+
+The last five fields make the line at the head of every page ("Dr. Zoltán Rényi, notebook,
+probably 1950s · kept by the family · read 19–20 Nov 2026"). Fill only what the family told you,
+in their words and the study's language; a field left out does not show.
 
 Run `python -I TOOLS/build.py <study>`: with no pieces it stops after writing the pages to
 `build/pages/p-N.png`. Look at every page. Name the pieces, their pages and systems, and fill
@@ -65,7 +72,8 @@ system's barlines on the scan do not match its bar count in the ABC, and names i
 If `lang` is not `en`: `python -I TOOLS/doubts.py <study>` writes `build/doubts-en.json`; translate
 it (keep every pitch; plain words; in Slovak, Czech, German and Hungarian a natural B is H and B-flat
 is B) to `abc/doubts-<lang>.json` with the same keys, and rebuild. UI strings exist for `en` and `sk`;
-add a language to the `T` tables in `site/index.html` and `site/study.html`.
+add a language to the `T` tables in `site/index.html`, `site/study.html` and `site/review.js`, and to
+`WORDS` in `tools/study.py`.
 
 ## 5. Look, then publish
 
@@ -76,3 +84,30 @@ Pages: `npx wrangler pages deploy <study>/site --project-name <name>`. The playe
 whole, because some hosts ignore Range requests and a streamed MP3 cannot seek there.
 
 Publishing someone's manuscript is their call, not yours: ask before deploying.
+
+## 6. Family review (optional, Cloudflare Pages)
+
+Relatives who play can answer bar by bar. With the study's review link, a tap on a bar opens a
+sheet with ▶ this bar, ✓ right, ✗ wrong (with a note), ? not sure, and their name. Answers are
+stored in KV and show on the bars for everyone; only holders of the link can write. The build
+copies the functions to `<study>/functions`. Once per study, from `<study>`:
+
+```sh
+npx wrangler kv namespace create REVIEW          # prints an id
+# wrangler.toml:
+#   name = "<project>"
+#   pages_build_output_dir = "site"
+#   compatibility_date = "2026-06-01"
+#   [[kv_namespaces]]
+#   binding = "REVIEW"
+#   id = "<id from above>"
+openssl rand -hex 16 > .review-key               # keep it out of git
+npx wrangler pages secret put REVIEW_KEY --project-name <project> < .review-key
+npx wrangler pages deploy                        # from <study>, so functions/ goes along
+```
+
+The review link is `https://<site>/#review=<the key>`; the user sends it to the family. The page
+keeps the key on that phone and drops it from the address bar. Without the link the page looks
+as before, plus the answers already given. If the link leaks, put a new `REVIEW_KEY`.
+Read the answers with `curl https://<site>/api/review?k=<slug>` (`d<n>` is the piece's n-th
+doubt, `b:<line>:<bar>` any other bar, all counted from 0), fix the ABC, rebuild, redeploy.

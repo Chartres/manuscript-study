@@ -62,6 +62,24 @@
   .poznamky li { margin: 4px 0; padding-left: 8px; border-left: 3px solid var(--doubt); }
   .poznamky button { font: inherit; color: var(--ink); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .chyba { margin-top: 40px; font-size: .95rem; }
+  .kto { color: var(--pencil); font-size: .92rem; margin: 14px 0 0; }
+  .takt.overene { background: color-mix(in oklch, oklch(0.62 0.13 150) 28%, transparent); }
+  .takt.overene::after { content: "✓"; position: absolute; top: -2px; left: 4px; font: 700 .85rem/1 Georgia, serif; color: oklch(0.45 0.12 150); }
+  .takt.opravit { background: color-mix(in oklch, oklch(0.6 0.17 28) 25%, transparent); }
+  .takt.opravit::after { content: "✗"; position: absolute; top: -2px; left: 4px; font: 700 .85rem/1 Georgia, serif; color: oklch(0.5 0.17 28); }
+  .takt.vybrany { outline: 3px solid oklch(0.55 0.17 28); outline-offset: -1px; z-index: 2; }
+  .poznamky .stav { color: var(--pencil); }
+  #harok { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); border-top: 2px solid var(--ink);
+    box-shadow: 0 -6px 24px oklch(0 0 0 / .15); padding: 12px 18px 16px; max-height: 48vh; overflow-y: auto; }
+  #harok .panel { max-width: 720px; margin: 0 auto; }
+  #harok .hlav { display: flex; align-items: baseline; gap: 10px; }
+  #harok .hlav span { color: var(--pencil); font-size: .85rem; flex: 1; }
+  #harok p { margin: 6px 0; font-size: .92rem; }
+  #harok ul { margin: 4px 0; padding-left: 18px; font-size: .88rem; color: var(--pencil); }
+  #harok button { font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+  #harok .zavriet { border: 0; font-size: 1.4rem; padding: 0 6px; }
+  #harok .volby { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  #harok input { font: inherit; width: 100%; padding: 8px; margin-top: 6px; border: 1px solid var(--pencil); border-radius: 6px; background: white; }
   footer { margin-top: 40px; }
   footer img { width: 100px; height: auto; }
   @media (max-width: 600px) { .hraj time { min-width: 0; font-size: .78rem; } .riadok1 img { height: 30px; } }
@@ -75,7 +93,9 @@
       <button type="button"></button><input type="range" min="0" max="1000" value="0"><time>0:00</time>
     </div>
   </div>
+  <p class="kto" id="kto" hidden></p>
   <p class="uvod" data-t="intro"></p>
+  <p class="uvod" id="revizia" hidden></p>
   <div id="systemy"></div>
   <p class="chyba" id="chyba" hidden></p>
   <footer id="paticka"></footer>
@@ -104,6 +124,7 @@ const meta = fetch('data/study.json').then(r => r.json()).then(m => {
   btn.setAttribute('aria-label', t.play); bar.setAttribute('aria-label', t.pos);
   if (m.feedback_url) { const c = document.getElementById('chyba'); c.innerHTML = t.report.replace('{url}', m.feedback_url); c.hidden = false; }
   if (m.footer) document.getElementById('paticka').innerHTML = m.footer;
+  if (m.provenance) { const k = document.getElementById('kto'); k.textContent = m.provenance; k.hidden = false; }
   return m;
 });
 
@@ -121,7 +142,7 @@ bar.oninput = () => { if (audio.duration) { audio.currentTime = bar.value / 1000
 
 let events = [], lineStart = [], boxes = [], current = null;
 
-Promise.all([fetch(`data/${slug}.json`).then(r => r.json()), fetch(`data/${slug}.abc`).then(r => r.text()), meta]).then(([data, abc]) => {
+Promise.all([fetch(`data/${slug}.json`).then(r => r.json()), fetch(`data/${slug}.abc`).then(r => r.text()), meta]).then(([data, abc, m]) => {
   const root = document.getElementById('systemy');
   let n = 0;
   data.systems.forEach((s, i) => {
@@ -168,12 +189,12 @@ Promise.all([fetch(`data/${slug}.json`).then(r => r.json()), fetch(`data/${slug}
       const b = document.createElement('div'); b.className = 'takt';
       b.style.left = `${x * 100}%`; b.style.width = `${(edges[k + 1] - x) * 100}%`;
       b.title = `${t.bar} ${lineStart[i] + k + 1}`;
-      b.onclick = () => seek(i, k);
+      b.onclick = () => (window.reviewBar || seek)(i, k);  // with a review link (review.js) a tap opens the answer sheet
       holder.appendChild(b); return b;
     });
   });
 
-  data.doubts.forEach(d => {
+  data.doubts.forEach((d, n) => {
     const sec = document.getElementById(`r${d.line + 1}`); if (!sec) return;
     d.bars.forEach(k => {
       boxes[d.line][k]?.classList.add('pochyba');
@@ -182,7 +203,8 @@ Promise.all([fetch(`data/${slug}.json`).then(r => r.json()), fetch(`data/${slug}
     const li = document.createElement('li');
     const label = d.bars.length ? d.bars.map(k => lineStart[d.line] + k + 1).join(', ') : '';
     li.innerHTML = label ? `<button type="button">${t.bar} ${label}</button>: ` : '';
-    li.append(d.note);
+    li.append(d.note); li.dataset.doubt = `d${n}`;
+    li.insertAdjacentHTML('beforeend', '<span class="stav"></span>');
     if (label) li.querySelector('button').onclick = () => seek(d.line, d.bars[0]);
     sec.querySelector('.poznamky').appendChild(li);
   });
@@ -190,6 +212,7 @@ Promise.all([fetch(`data/${slug}.json`).then(r => r.json()), fetch(`data/${slug}
   const tc = new ABCJS.TimingCallbacks(tune, {});
   events = tc.noteTimings.filter(e => e.type === 'event').map(e => ({ ms: e.milliseconds, line: e.line, k: e.measureNumber - lineStart[e.line] }));
   // #t=SECONDS opens the page at that moment (for pointing someone at a spot)
+  window.dispatchEvent(new CustomEvent('study-ready', { detail: { data, lang: m.lang } }));
   const t0 = parseFloat((location.hash.match(/t=([\d.]+)/) || [])[1]);
   if (t0 >= 0) loaded.then(() => audio.addEventListener('loadedmetadata', () => { audio.currentTime = t0; show(); document.querySelector('.takt.teraz')?.closest('.system').scrollIntoView(); }, { once: true }));
 }).catch(e => { console.error(e); document.getElementById("systemy").textContent = "Error: " + e.message; });
@@ -234,5 +257,6 @@ function show() {
 function tick() { show(); if (!audio.paused) requestAnimationFrame(tick); }
 audio.ontimeupdate = audio.onloadedmetadata = show;
 </script>
+<script src="review.js"></script>
 </body>
 </html>
