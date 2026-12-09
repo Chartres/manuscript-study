@@ -69,6 +69,8 @@ def main():
         if f.is_file():
             dest = site / f.relative_to(REPO / "site"); dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy(f, dest)
+    # 7. the family review's Pages Functions (used on Cloudflare Pages with a REVIEW KV binding; inert elsewhere)
+    shutil.copytree(REPO / "server/functions", root / "functions", dirs_exist_ok=True)
 
 
 if __name__ == "__main__":

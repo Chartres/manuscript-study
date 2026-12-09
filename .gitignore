@@ -2,3 +2,6 @@ examples/*/build/
 examples/*/site/
 .venv/
 __pycache__/
+examples/*/functions/
+.tmp/
+.wrangler/

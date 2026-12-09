@@ -28,9 +28,14 @@ does it for a family drawer.
    systems get a hand override (debug overlays show where).
 4. **Page:** [abcjs](https://github.com/paulrosen/abcjs) renders and times the transcription; each
    manuscript bar is cut out and stretched over its transcribed bar; one box per bar carries the
-   cursor, the doubt mark and click-to-seek. Static files, host anywhere.
+   cursor, the doubt mark and click-to-seek. Static files, host anywhere. A line at the head of
+   the page says whose hand it is, roughly when, who kept it and when it was read, as far as the
+   family said.
+5. **Family review (optional):** on Cloudflare Pages, relatives with the study's review link tap a
+   bar and answer ✓, ✗ or ?; the answers are kept in a KV namespace and show on the bars
+   (`server/functions`, free tier). This is the one part that runs on a server.
 
-No server, no API key, no account: the reading happens in your own Claude session.
+No API key and no account to make a study: the reading happens in your own Claude session.
 
 ## Use
 
@@ -44,13 +49,15 @@ skill (`skill/manuscript-study/SKILL.md`) walks through setup, transcription, th
 check and publishing.
 
 Rebuild the example: `MS_SOUNDFONT=/path/to/piano.sf2 python3 -I tools/build.py examples/renyi`.
-Tests: `python3 -I tests/structure_test.py`; browser check: `tests/e2e_check.py`.
+Tests: `python3 -I tests/structure_test.py`, `python3 -I tests/provenance_test.py`,
+`node tests/review.test.mjs`; browser check: `tests/e2e_check.py`.
 
 ## Limits
 
 - Two-staff piano music. Other layouts need the conventions and the staff pairing extended.
 - The transcription is only as good as the reading; that is why the doubts are on the page.
-  Listeners can report errors through the study's feedback link.
+  Listeners can report errors through the study's feedback link; relatives with the review link
+  answer bar by bar.
 - The recording is synthetic: a sampled piano playing the notes, not an interpretation.
 
 ## Licence

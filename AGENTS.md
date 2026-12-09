@@ -4,7 +4,7 @@ The build/test/release contract for this repo. Keep every command copy-pasteable
 Taste rules for every flywheel product: `flywheel/docs/standards/taste.md`.
 
 > One-liner: Turn a scan of handwritten sheet music into a study: a transcription with every doubtful reading marked, a piano recording, and a page with each manuscript bar over its transcribed bar.
-> Stack: a Claude Code skill (`skill/manuscript-study/SKILL.md`), Python tools (`tools/`), a static page (`site/`, abcjs), and the concierge site (`concierge/`, Cloudflare Pages Functions) · Portfolio record: `flywheel/data/products/manuscript-study.json`
+> Stack: a Claude Code skill (`skill/manuscript-study/SKILL.md`), Python tools (`tools/`), a static page (`site/`, abcjs) with an optional family review (`server/functions`, Cloudflare Pages Functions + KV), and the concierge site (`concierge/`, Cloudflare Pages Functions) · Portfolio record: `flywheel/data/products/manuscript-study.json`
 
 ## Build
 ```bash
@@ -16,11 +16,14 @@ The build needs `abc2midi` and `fluidsynth` (README, How it works).
 ## Test
 ```bash
 python3 -I tests/structure_test.py
+python3 -I tests/provenance_test.py
+node tests/review.test.mjs
 node concierge/tests/intake.test.mjs
 node concierge/tests/discoverability.test.mjs
+node concierge/tests/not-found.test.mjs
 python3 -I tests/e2e_check.py    # browser check of a built study
 ```
-CI (`.github/workflows/ci.yml`) runs the first three on push and PR.
+CI (`.github/workflows/ci.yml`) runs all but the browser check on push and PR.
 
 ## Personas
 `docs/PERSONAS.md` holds the persona journeys and what tests each. A feature is buildable only when
