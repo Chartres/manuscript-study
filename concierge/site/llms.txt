@@ -1,6 +1,6 @@
 # Manuscript study
 
-> Send photos of a handwritten or old music manuscript and get back a study: a recording, a clean score, and a page where each bar of the original plays over the same bar of the transcription, with every unclear note marked. The first ten manuscripts are done free, with no account and no subscription. The site is in English; the tool behind it is open source.
+> Send photos of a handwritten or old music manuscript and get back a study: a recording, a clean score, and a page where each bar of the original plays over the same bar of the transcription, with every unclear note marked. Every manuscript is done free, in order of arrival, with no account and no subscription. The site is in English; the tool behind it is open source.
 
 ## What it is
 - A concierge offer from Pavol, who made the first study from his grandfather Dr. Zoltán Rényi's handwritten piano pieces (renyi.dravec.org, in Slovak).
@@ -10,11 +10,11 @@
 
 ## How to use it
 - Photograph the pages in daylight, one page per photo (up to 12), and send them with the form at https://manuscript-study.dravec.org/#send. An email address is needed only to send the result.
-- Piano music (two staves) works best. Choir parts, other instruments or old letters can be sent too; you get an honest answer about what is possible.
-- Expect about a week. Nothing is published without the sender's permission; the files stay theirs.
+- Piano music (two staves) works best. A choir score can be sent, but all the voices are played together on one piano, not as separate voice tracks. Other instruments or old letters can be sent too; you get an honest answer about what is possible.
+- Expect about a week once yours is next; with others ahead of yours, up to three weeks, and the reply gives a date. Nothing is published without the sender's permission; the files stay theirs.
 
 ## Terms
-- Free for the first ten manuscripts. No account, no subscription.
+- Free for every manuscript, done in order of arrival. No account, no subscription.
 
 ## Do it yourself
 - The pipeline is an open-source Claude Code skill (MIT): transcription into ABC notation with doubts logged, abc2midi + fluidsynth for the sound, and a page built with abcjs. No API key; the page is static files, and the optional review by relatives runs on Cloudflare Pages Functions.

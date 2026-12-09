@@ -15,3 +15,4 @@ jobs:
       - run: node concierge/tests/intake.test.mjs
       - run: node concierge/tests/discoverability.test.mjs
       - run: node concierge/tests/not-found.test.mjs
+      - run: node concierge/tests/offer-text.test.mjs
